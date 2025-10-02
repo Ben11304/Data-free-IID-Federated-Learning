@@ -1,0 +1,16 @@
+down load data from source 
+
+
+preprocess data with data_work.processed
+Data Preprocessing (processed)
+Purpose: Cleans, transforms, and selects features to prepare data for modeling.
+Steps:
+Handle Missing Values: Replaces NaN values with column means for numerical features (note: mode-based filling for categorical features is commented out).
+Label Separation: Temporarily removes the target label column for preprocessing.
+Data Type Conversion: Converts all columns to strings for consistent encoding.
+Label Encoding: Applies LabelEncoder to transform categorical and numerical data into numerical format.
+Feature Selection: Uses VarianceThreshold to remove low-variance features (threshold configurable).
+Correlation Removal: Drops highly correlated features based on a correlation threshold using the identify_correlated function.
+Normalization: Computes mean-based normalization (though the code has a potential bug, as it normalizes by mean instead of standardizing).
+Shuffling: Randomly shuffles the processed data.
+Output: A preprocessed DataFrame ready for modeling.
